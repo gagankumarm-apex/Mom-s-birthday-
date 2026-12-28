@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A Universe of Love</title>
+<script>
+/* ============ EDIT ONLY THIS BOX ============
+   Keep the quote marks and commas.
+   Photos and music: put the files in the SAME folder as index.html
+   and type the file names exactly (capital letters matter). */
+const CONFIG = {
+  momName: "Bhuvana",   // MOTHER'S NAME
+  birthdayMessage: "Today the whole universe feels a little brighter, because it is the day you arrived in it.",
+  music: "music.mp3",   // BACKGROUND MUSIC FILE
+
+  // FAMILY PHOTOS and CAPTIONS (add or remove lines)
+  photos: [
+    {src:"photo1.jpg", caption:"Your smile, our favourite view"},
+    {src:"photo2.jpg", caption:"Together is our happy place"},
+    {src:"photo3.jpg", caption:"The days we never want to forget"},
+    {src:"photo4.jpg", caption:"Home is wherever you are"}
+  ],
+
+  // PERSONAL LETTER (each line in quotes is one paragraph)
+  letter: [
+    "My dearest Mom,",
+    "I don’t say it often enough, so I am writing it here: thank you. Thank you for every meal, every worry and every quiet thing you did when nobody was watching.",
+    "Whatever good there is in me, you planted it.",
+    "Happy birthday. I love you more than these words can hold.",
+    "Always yours ❤️"
+  ],
+
+  // WHY YOU ARE SPECIAL
+  special: [
+    ["💗","Your love","It never asked us to be perfect first."],
+    ["🕯️","Your sacrifices","You gave up more than we will ever know."],
+    ["🌷","Your kindness","You make people feel welcome without trying."],
+    ["🌳","Your strength","You stayed standing so we could lean on you."],
+    ["🤝","Your support","You believed in us before we did."],
+    ["☀️","Your joy","The house feels alive when you laugh."]
+  ],
+
+  // TIMELINE: [date, title, story, photo file or ""]
+  timeline: [
+    ["The beginning","Our family story starts","Write how it all began.","time1.jpg"],
+    ["Childhood","The little moments","Bedtime stories, packed lunches, holding hands.","time2.jpg"],
+    ["Celebrations","Festivals and birthdays","The table was full because you made it so.","time3.jpg"],
+    ["A milestone","A proud day","Write about a day you all remember.",""],
+    ["Today","Celebrating you","And the best chapters are still coming.",""]
+  ],
+
+  // HIDDEN MESSAGES (at least 5)
+  secrets: [
+    "You are the first person we want to tell good news.",
+    "A memory to keep: write your favourite one here.",
+    "This gift holds one very long hug. Collect it in person.",
+    "Your cooking has ruined every restaurant for us.",
+    "If we could choose any mom in the universe, we would choose you again."
+  ],
+
+  wish: "May this year give back to you all the love you have given.",
+  finalMessage: "Thank you for being the centre of our little universe."
+};
+/* ========== STOP EDITING HERE ========== */
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#4a2140;--rose:#c4587a;--blush:#f8dfe3;--cream:#fff8f0;--gold:#c9a25e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{font:500 1.2rem/1.6 'Cormorant Garamond',Georgia,serif;color:var(--plum);background:linear-gradient(var(--cream),var(--blush),var(--cream),#f6e4d0,var(--blush));overflow-x:hidden;overflow-wrap:break-word}
+body.locked{overflow:hidden}
+h1,h2,.script{font-family:'Dancing Script',cursive;line-height:1.25}
+h1{font-size:clamp(2.6rem,12vw,5rem)}
+h2{font-size:clamp(2rem,9vw,3rem);margin-bottom:18px}
+section{max-width:640px;margin:auto;padding:70px 20px;text-align:center;position:relative}
+button,.btn{font:700 1.05rem 'Cormorant Garamond',Georgia,serif;border:1px solid var(--gold);border-radius:40px;padding:11px 22px;background:var(--plum);color:var(--cream);cursor:pointer;touch-action:manipulation;text-decoration:none;display:inline-block}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:30}
+#intro,#final{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;background:radial-gradient(circle at 50% 30%,#8c3f68,#2b1030 75%);color:var(--cream);overflow:auto;transition:opacity 1s,visibility 1s}
+.off{opacity:0;visibility:hidden}
+.gift{font-size:6rem;animation:float 2.5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px) rotate(4deg)}}
+.rise{animation:rise 1.4s both}
+@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.95)}}
+.hidden{display:none!important}
+.frame{background:#fff;padding:12px 12px 16px;box-shadow:0 18px 40px #4a214033;border-radius:4px}
+.pic{aspect-ratio:4/5;border-radius:2px;background:linear-gradient(140deg,#f3c6d0,#f6e1bd);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;font-size:1rem;padding:10px}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+#thumbs button{width:58px;height:58px;padding:0;border-radius:8px;overflow:hidden;background:#f3c6d0;color:var(--plum);position:relative}
+#thumbs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#env{width:min(300px,100%);height:190px;border-radius:8px;background:linear-gradient(32deg,#e9b7c3 49%,transparent 50%),linear-gradient(-32deg,#eec3cd 49%,transparent 50%),#d996a8;position:relative;padding:0}
+#env span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:2.6rem}
+#paper{background:#fffdf8;padding:28px 20px;border:1px solid var(--gold);text-align:left;font:500 1.45rem/1.7 'Dancing Script',cursive}
+#paper p{margin-bottom:14px;animation:rise 1.2s both}
+.reason{display:block;width:100%;text-align:left;background:#ffffffb0;color:var(--plum);border-radius:18px;margin-bottom:12px}
+.reason b{font-size:1.25rem}
+.reason p{max-height:0;overflow:hidden;font-weight:500;transition:max-height .5s}
+.reason.open p{max-height:12em}
+#line{text-align:left;border-left:2px solid var(--gold);margin-left:8px}
+.event{padding:0 0 34px 22px;position:relative}
+.event:before{content:"✦";position:absolute;left:-10px;top:0;color:var(--gold)}
+.event .pic{margin-top:10px;aspect-ratio:4/3}
+.cake{width:260px;max-width:100%;margin:20px auto}
+#candles{display:flex;justify-content:center;gap:18px}
+#candles button{background:none;border:0;padding:0;width:30px;height:90px;position:relative}
+#candles button:after{content:"";position:absolute;bottom:0;left:10px;width:10px;height:52px;background:repeating-linear-gradient(45deg,#fff 0 6px,var(--rose) 6px 12px)}
+#candles i{position:absolute;top:8px;left:7px;width:16px;height:26px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:#ffc44d;box-shadow:0 0 22px 8px #ffd36b99;animation:flame .7s infinite alternate}
+@keyframes flame{to{transform:scale(.85,1.12) rotate(4deg)}}
+#candles .out i{opacity:0;animation:none;transition:opacity .5s}
+.tier{height:62px;border-radius:12px 12px 4px 4px;background:linear-gradient(#fff6ee 30%,#e7a3b4 31%);border-bottom:5px solid var(--gold)}
+.tier.top{margin:0 34px}
+.secret{background:#fff9;color:var(--plum);font-size:1.7rem;padding:6px 14px;animation:float 3s ease-in-out infinite}
+dialog{margin:auto;width:min(340px,90vw);border:2px solid var(--gold);border-radius:20px;padding:28px 20px;text-align:center;background:var(--cream);color:var(--plum);font:500 1.35rem/1.5 'Cormorant Garamond',Georgia,serif}
+dialog::backdrop{background:#2b1030aa}
+nav{position:sticky;bottom:0;z-index:10;display:flex;justify-content:space-around;background:#fff8f0f2;border-top:1px solid var(--gold);padding:8px 2px calc(8px + env(safe-area-inset-bottom))}
+nav a,nav button{background:none;border:0;color:var(--plum);font-size:1.4rem;padding:4px 6px;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body class="locked">
+<canvas id="sky"></canvas>
+
+<div id="intro">
+  <div id="step1" class="rise"><div class="gift">🎁</div><p>Something special has been created for you...</p><div class="row"><button id="openGift">Open your gift</button></div></div>
+  <div id="step2" class="hidden rise"><h1>Happy Birthday,<br><span class="name"></span> ❤️</h1><p id="bmsg"></p><div class="row"><button id="start">Start Experience</button></div></div>
+</div>
+
+<main>
+<section id="home"><h1>A Universe of Love</h1><p>Made only for <span class="name"></span>. Somewhere on this page, five little surprises are floating. Tap them when you find them.</p><p id="found"></p></section>
+
+<section id="memories"><h2>Our memories</h2>
+  <div class="frame"><div class="pic" id="stage"></div><p id="cap" class="script"></p></div>
+  <div class="row"><button id="prev" aria-label="Previous photo">‹</button><button id="play">Play slideshow</button><button id="next" aria-label="Next photo">›</button></div>
+  <div class="row" id="thumbs"></div>
+  <div class="row"><button class="secret" data-s="0" aria-label="Secret heart">💖</button></div>
+</section>
+
+<section id="letterSec"><h2>A letter for you</h2>
+  <button id="env" aria-label="Open the letter"><span>💌</span></button><p id="hint">Tap the envelope</p><div id="paper" class="hidden"></div>
+  <div class="row"><button class="secret" data-s="1" aria-label="Secret star">⭐</button></div>
+</section>
+
+<section id="why"><h2>Why you are special</h2><div id="reasons"></div><button class="secret" data-s="2" aria-label="Secret gift">🎁</button></section>
+
+<section id="story"><h2>Our family story</h2><div id="line"></div><button class="secret" data-s="3" aria-label="Secret flower">🌸</button></section>
+
+<section id="cakeSec"><h2>Make a wish</h2><p>Tap each candle to blow it out.</p>
+  <div class="cake"><div id="candles"></div><div class="tier top"></div><div class="tier"></div></div>
+  <p id="wish" class="script" aria-live="polite"></p>
+  <div class="row"><button id="blow">Blow them all</button><button id="relight">Light again</button><button class="secret" data-s="4" aria-label="Secret moon">🌙</button></div>
+</section>
+
+<section id="end"><h2>One last surprise</h2><button id="showFinal">Open it, <span class="name"></span></button></section>
+</main>
+
+<nav aria-label="Sections">
+  <a href="#home" aria-label="Home">🏠</a><a href="#memories" aria-label="Photos">📷</a><a href="#letterSec" aria-label="Letter">💌</a><a href="#why" aria-label="Why you are special">💗</a><a href="#story" aria-label="Timeline">🕰️</a><a href="#cakeSec" aria-label="Cake">🎂</a><a href="#end" aria-label="Final surprise">✨</a>
+  <button id="music" aria-label="Play or pause music">▶️</button><button id="mute" aria-label="Mute or unmute">🔊</button>
+</nav>
+
+<div id="final" class="off"><div class="gift">💞</div><p id="fmsg" class="rise"></p><h2>No matter how many birthdays pass, you will always be our greatest blessing. We love you, Mom. ❤️</h2><div class="row"><button id="replay">Replay experience</button><button id="close">Close</button></div></div>
+
+<dialog id="box"><p id="boxText"></p><div class="row"><button id="boxClose">Keep it in my heart</button></div></dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
+document.querySelectorAll('.name').forEach(e=>e.textContent=CONFIG.momName);
+$('bmsg').textContent=CONFIG.birthdayMessage;
+$('fmsg').textContent=CONFIG.finalMessage;
+
+/* Photo with a friendly placeholder if the file is missing */
+function photo(box,src){
+  box.textContent='📷 Add '+src;
+  const img=new Image();img.alt='Family photo';
+  img.onerror=()=>img.remove();img.src=src;box.appendChild(img);
+}
+
+/* Gallery and slideshow */
+let cur=0,timer=null;
+function show(i){const n=CONFIG.photos.length;cur=(i+n)%n;photo($('stage'),CONFIG.photos[cur].src);$('stage').lastChild.className='rise';$('cap').textContent=CONFIG.photos[cur].caption}
+function stopShow(){clearInterval(timer);timer=null;$('play').textContent='Play slideshow'}
+CONFIG.photos.forEach((p,i)=>{const b=make('button','',String(i+1)),img=new Image();b.setAttribute('aria-label','Photo '+(i+1));img.alt='';img.onerror=()=>img.remove();img.src=p.src;b.appendChild(img);b.onclick=()=>{stopShow();show(i)};$('thumbs').appendChild(b)});
+show(0);
+$('prev').onclick=()=>{stopShow();show(cur-1)};
+$('next').onclick=()=>{stopShow();show(cur+1)};
+$('play').onclick=()=>{if(timer)return stopShow();$('play').textContent='Pause slideshow';show(cur+1);timer=setInterval(()=>show(cur+1),3500)};
+
+/* Letter */
+$('env').onclick=()=>{
+  $('env').classList.add('hidden');$('hint').classList.add('hidden');
+  $('paper').textContent='';$('paper').classList.remove('hidden');
+  CONFIG.letter.forEach((t,i)=>{const p=make('p','',t);p.style.animationDelay=i*1.1+'s';$('paper').appendChild(p)});
+};
+
+/* Reasons and timeline */
+CONFIG.special.forEach(([icon,title,text])=>{const b=make('button','reason');b.append(make('b','',icon+' '+title+'  +'),make('p','',text));b.onclick=()=>{b.classList.toggle('open');burst(12)};$('reasons').appendChild(b)});
+CONFIG.timeline.forEach(([date,title,text,src])=>{const d=make('div','event');d.append(make('div','script',date),make('h3','',title),make('p','',text));if(src){const f=make('div','pic');photo(f,src);d.appendChild(f)}$('line').appendChild(d)});
+
+/* Hidden surprises */
+const found=new Set();
+const count=()=>$('found').textContent='Surprises found: '+found.size+' of 5';
+count();
+document.querySelectorAll('.secret').forEach(b=>b.onclick=()=>{const i=+b.dataset.s;found.add(i);count();$('boxText').textContent=CONFIG.secrets[i];$('box').showModal();burst(20)});
+$('boxClose').onclick=()=>$('box').close();
+
+/* Cake */
+function light(){
+  $('candles').textContent='';$('wish').textContent='';
+  for(let i=0;i<5;i++){const c=make('button');c.setAttribute('aria-label','Blow out candle');c.appendChild(make('i'));c.onclick=()=>{c.classList.add('out');check()};$('candles').appendChild(c)}
+}
+function check(){if(!document.querySelector('#candles button:not(.out)')&&!$('wish').textContent){$('wish').textContent='Happy Birthday! '+CONFIG.wish;burst(150)}}
+light();
+$('blow').onclick=()=>{document.querySelectorAll('#candles button').forEach((c,i)=>setTimeout(()=>c.click(),i*250))};
+$('relight').onclick=light;
+
+/* Floating hearts, glow and confetti */
+const cv=$('sky'),cx=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let bits=[];
+function size(){cv.width=innerWidth;cv.height=innerHeight}
+size();addEventListener('resize',size);
+function bit(conf){return{x:Math.random()*cv.width,y:conf?-20-Math.random()*200:Math.random()*cv.height,v:conf?2+Math.random()*3:-(.2+Math.random()*.5),s:6+Math.random()*10,c:['#e57f9d','#c9a25e','#f5b6c4','#fff0c9'][Math.random()*4|0],t:conf?'▮':Math.random()<.4?'♥':'•',conf}}
+for(let i=0;i<28;i++)bits.push(bit());
+function burst(n){if(!calm)for(let i=0;i<n;i++)bits.push(bit(true))}
+function draw(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  bits=bits.filter(b=>!b.conf||b.y<cv.height+20);
+  for(const b of bits){b.y+=b.v;b.x+=Math.sin(b.y/40)*.5;if(!b.conf&&b.y<-20)b.y=cv.height+20;cx.globalAlpha=b.conf?1:.55;cx.fillStyle=b.c;cx.font=b.s*1.6+'px serif';cx.fillText(b.t,b.x,b.y)}
+  requestAnimationFrame(draw);
+}
+if(!calm)draw();
+
+/* Music: your file, or gentle chimes if it is missing */
+const song=new Audio(CONFIG.music);song.loop=true;
+let playing=false,muted=false,useChime=false,ac,chime;
+song.onerror=()=>{useChime=true;if(playing)startChime()};
+function startChime(){
+  clearInterval(chime);ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+  const notes=[392,494,587,659,587,494,440,523];let n=0;
+  chime=setInterval(()=>{if(muted)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=notes[n++%8];g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+1.4);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+1.5)},650);
+}
+$('music').onclick=()=>{
+  playing=!playing;$('music').textContent=playing?'⏸️':'▶️';
+  if(!playing){song.pause();clearInterval(chime);return}
+  if(useChime)return startChime();
+  song.play().catch(()=>{useChime=true;if(playing)startChime()});
+};
+$('mute').onclick=()=>{muted=!muted;song.muted=muted;$('mute').textContent=muted?'🔇':'🔊'};
+
+/* Opening, final screen, replay */
+$('openGift').onclick=()=>{$('step1').classList.add('hidden');$('step2').classList.remove('hidden');burst(100)};
+$('start').onclick=()=>{$('intro').classList.add('off');document.body.classList.remove('locked');scrollTo(0,0)};
+$('showFinal').onclick=()=>{$('final').classList.remove('off');document.body.classList.add('locked');burst(120)};
+function closeFinal(){$('final').classList.add('off');document.body.classList.remove('locked')}
+$('close').onclick=closeFinal;
+$('replay').onclick=()=>{
+  closeFinal();stopShow();show(0);light();found.clear();count();
+  $('paper').classList.add('hidden');$('env').classList.remove('hidden');$('hint').classList.remove('hidden');
+  document.querySelectorAll('.reason').forEach(r=>r.classList.remove('open'));
+  scrollTo({top:0,behavior:'instant'});
+  $('step1').classList.remove('hidden');$('step2').classList.add('hidden');
+  $('intro').classList.remove('off');document.body.classList.add('locked');
+};
+</script>
+</body>
+</html>
